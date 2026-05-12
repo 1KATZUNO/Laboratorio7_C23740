@@ -11,6 +11,11 @@
   <ItemGroup>
     <ProjectReference Include="..\Inventario.BL\Inventario.BL.csproj" />
     <ProjectReference Include="..\Inventario.MODEL\Inventario.MODEL.csproj" />
+    <ProjectReference Include="..\Inventario.DA\Inventario.DA.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.7" />
   </ItemGroup>
 
 </Project>

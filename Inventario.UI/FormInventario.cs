@@ -1,13 +1,27 @@
 using Inventario.BL;
+using Inventario.DA;
+using Microsoft.EntityFrameworkCore;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Inventario.UI
 {
     public partial class FormInventario : Form
     {
-        public GestorInventario gestorInventario = new GestorInventario();
+        // Cadena de conexión a SQL Server LocalDB (debe coincidir con la del API en Inventario.SI/appsettings.json).
+        private const string CadenaConexion = @"Server=(localdb)\MSSQLLocalDB;Database=Inventario;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True";
+
+        public GestorInventario gestorInventario;
+
         public FormInventario()
         {
+            // Construir AppDbContext apuntando a la misma BD que usa la API.
+            var opciones = new DbContextOptionsBuilder<AppDbContext>()
+                .UseSqlServer(CadenaConexion)
+                .Options;
+            var db = new AppDbContext(opciones);
+            db.Database.EnsureCreated();
+            gestorInventario = new GestorInventario(db);
+
             InitializeComponent();
 
             lvProductos.View = View.Details;
